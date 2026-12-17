@@ -1,0 +1,235 @@
+
+/* Grid principal para el cuerpo */
+body {
+min-height: 100vh;
+display: grid;
+grid-template-areas:
+"header"
+"acerca-de"
+"como-ayudar"
+"testimonios"
+"imagenes"
+"formulario"
+"footer";
+grid-template-columns: 1fr;
+}
+/* Estilos generales */
+header,
+section,
+footer {
+padding: 60px 20px;
+text-align: center;
+}
+/* Estilos del header */
+header {
+background-color: #874413;
+color: #ffffff;
+grid-area: header;
+background: linear-gradient(135deg, #874413 0%, #874413 100%);
+}
+
+header h1 {
+font-size: 2.5rem;
+margin-bottom: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+header p {
+font-size: 1.2rem;
+opacity: 0.8;
+}
+/* Estilos de la sección "Acerca de Nosotros" */
+#acerca-de {
+grid-area: acerca-de;
+background-color: #ffffff;
+color: #333;
+}
+#testimonios {
+grid-area: testimonios;
+background-color: #cbc4c4;
+color: #333;
+}
+#imagenes {
+grid-area: imagenes;
+background-color: #f0efef;
+color: #333;
+}
+#acerca-de h2 {
+font-size: 2rem;
+margin-bottom: 20px;
+color: #000000;
+position: relative;
+}
+
+#acerca-de h2::after {
+content: "";
+width: 60px;
+height: 4px;
+background-color: #000000;
+position: absolute;
+bottom: -10px;
+left: 50%;
+transform: translateX(-50%);
+}
+#acerca-de p {
+font-size: 1.1rem;
+max-width: 800px;
+margin: 0 auto;
+line-height: 1.8;
+}
+/* Estilos de la sección "Cómo Puedes Ayudar" */
+#como-ayudar {
+grid-area: como-ayudar;
+background-color: #f0f4ff;
+}
+#como-ayudar h2 {
+font-size: 2rem;
+margin-bottom: 20px;
+
+color: #000000;
+position: relative;
+}
+#como-ayudar h2::after {
+content: "";
+width: 60px;
+height: 4px;
+background-color: #000000;
+position: absolute;
+bottom: -10px;
+left: 50%;
+transform: translateX(-50%);
+}
+#como-ayudar p {
+font-size: 1.1rem;
+max-width: 800px;
+margin: 0 auto;
+line-height: 1.8;
+}
+/* Estilos del footer */
+footer {
+grid-area: footer;
+background-color: #343a40;
+color: #ffffff;
+
+font-size: 1rem;
+padding: 30px 20px;
+text-align: center;
+}
+footer p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.8;
+}
+/* Flexbox para los elementos dentro de las secciones */
+section {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+#testimonios div, #imagenes div {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+grid-template-rows: 1fr;
+gap: 20px;
+ justify-items: center;
+}
+#testimonios p{
+    padding: 20px;
+    background-color: #ffffff;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #333;
+}
+#imagenes img{
+    padding: 20px;
+    background-color: #ffffff;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #333;
+    width: 40%;
+   
+}
+
+#formulario {
+grid-area: formulario;
+background-color: #f0f4ff;
+color: #333;
+}
+#formulario input, #formulario button{
+   border-radius: 5px; 
+}
+
+#formulario input{
+    padding: 5px 10px;
+    font-size: 14px;
+}
+#formulario button{
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #4e54c8;
+    color: #ffffff;
+    border:0px;
+}
+#formulario button:hover{
+    background-color: #6c63ff;
+    
+}
+#registro {
+   visibility: hidden;
+}
+#registro-principal {
+    visibility: visible;
+}
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 768px) {
+body {
+grid-template-columns: 1fr;
+}
+header,
+section,
+
+footer {
+padding: 40px 20px;
+}
+#imagenes div{
+    grid-template-columns: 1fr ;
+grid-template-rows: 1fr 1fr 1fr;
+}
+#imagenes img{
+    padding: 20px;
+    background-color: #ffffff;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #333;
+    width: 40%;
+   
+}
+#registro {
+   visibility: visible;
+}
+#registro-principal {
+    visibility: hidden;
+}
+#pagina-registro {
+min-height: 100vh;
+display: grid;
+grid-template-areas:
+"header"
+"formulario"
+"footer";
+grid-template-columns: 1fr;
+}
+#formulario a {
+    border-radius: 5px; 
+    padding: 10px 20px;
+    font-size: 14pt;
+    background-color: gainsboro;
+    text-decoration: none;
+    color:#000000
+}
+#formulario a :hover {
+       background-color: ghostwhite;
+
+}
+}

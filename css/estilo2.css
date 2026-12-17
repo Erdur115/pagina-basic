@@ -1,0 +1,25 @@
+#header{
+    background-color: black;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+p {
+    padding: 20px;
+    font-family: "Times New Roman", serif;
+}
+.content1 {
+    padding: 20px;
+    font-family: "Arial", sans-serif;
+    color: red;
+}
+.content2 {
+    padding: 20px;
+    font-family: "Arial", sans-serif;
+    color: blue;
+}
+.content3 {
+    padding: 20px;
+    font-family: "Arial", sans-serif;
+    color: green;
+}

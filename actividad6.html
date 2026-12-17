@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chistes Aleatorios</title>
+    <link rel="stylesheet" href="estilo6.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    
+</head>
+
+<body>
+
+    <h1>😂 Cinco Chistes Aleatorios</h1>
+
+    <button id="cargar">Cargar chistes</button>
+
+    <div id="chistes"></div>
+
+    <script>
+        $(document).ready(function() {
+
+            function cargarChistes() {
+                $.ajax({
+                    url: "https://official-joke-api.appspot.com/jokes/random/5",
+                    method: "GET",
+                    dataType: "json",
+
+                    success: function(datos) {
+                        $("#chistes").empty();
+
+                        $.each(datos, function(index, chiste) {
+                            $("#chistes").append(
+                                '<div class="chiste">' +
+                                '<h3>Chiste ' + (index + 1) + '</h3>' +
+                                '<p>' + chiste.setup + '</p>' +
+                                '<p><strong>' + chiste.punchline + '</strong></p>' +
+                                '</div>'
+                            );
+                        });
+                    },
+
+                    error: function() {
+                        $("#chistes").html(
+                            "<p>No se pudieron cargar los chistes. Inténtalo nuevamente.</p>"
+                        );
+                    }
+                });
+            }
+
+            // Cargar los chistes al abrir la página
+            cargarChistes();
+
+            // Cargar nuevos chistes al presionar el botón
+            $("#cargar").click(function() {
+                cargarChistes();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+```
